@@ -610,14 +610,14 @@ void Start()
     }
 
 ```
-Este script controla o comportamento de um inimigo voador que alterna entre voar e pousar, com mecânicas detalhadas de movimento, animações e reações a colisões. Na função Start, ele inicializa componentes essenciais como Rigidbody, NavMeshAgent, Animator e o script de vida (VidaVilao). Além disso, desativa a gravidade (indicando que começa no estado de voo), ativa o NavMeshAgent para permitir a navegação, e configura os tempos iniciais de voo e pouso antes de iniciar o ciclo de comportamento (CicloMosca) como uma corrotina.
+Este script controla o comportamento do Melo que alterna entre voar e pousar, com mecânicas detalhadas de movimento, animações e reações a colisões. Na função Start, ele inicializa componentes essenciais como Rigidbody, NavMeshAgent, Animator e o script de vida (VidaVilao). Além disso, desativa a gravidade (indicando que começa no estado de voo), ativa o NavMeshAgent para permitir a navegação, e configura os tempos iniciais de voo e pouso antes de iniciar o ciclo de comportamento (CicloMosca) como uma corrotina.
 
 No método Update, o estado de voo (voando) é refletido na animação associada, mantendo a sincronia entre a lógica do comportamento e as animações.
 
-A corrotina CicloMosca gerencia o ciclo de voo e pouso. Enquanto o vilão não morrer, ela verifica o estado atual da mosca:
+A corrotina CicloMosca gerencia o ciclo de voo e pouso. Enquanto o vilão não morrer, ela verifica o estado atual do Melo:
 
-Quando está voando, ela segue o jogador (SeguirPlayer) enquanto o tempo de voo restante não acabar. Caso o tempo acabe, a mosca inicia o pouso (Pousar).
-Quando está pousada, ela aguarda o tempo de pouso restante acabar. Ao final desse tempo, a mosca volta a voar suavemente (VoltarAVoarSuave).
+Quando está voando, ele segue o jogador (SeguirPlayer) enquanto o tempo de voo restante não acabar. Caso o tempo acabe, o Melo inicia o pouso (Pousar).
+Quando está pousado, ele aguarda o tempo de pouso restante acabar. Ao final desse tempo, o Melo volta a voar suavemente (VoltarAVoarSuave).
 O método SeguirPlayer faz o inimigo se mover em direção ao jogador utilizando o NavMeshAgent, ajustando sua posição no eixo Y para manter a altura definida para o voo (alturaVoo). O som de voo é reproduzido durante esse movimento.
 
 A corrotina Pousar gerencia o processo de pouso. Ela interrompe o som de voo, ativa a animação de pouso, e após um breve tempo, define o estado do inimigo como pousado. Neste estado, ele pode receber dano, a gravidade é ativada, e o NavMeshAgent é desativado.

@@ -216,7 +216,7 @@ void Start()
         }
     }
 ```
-O código implementa a lógica de progressão por fases em um jogo, gerenciando inimigos (capangas) em diferentes andares de um prédio e reagindo à interação do jogador. Na inicialização, ele desativa todos os agentes de movimentação (NavMeshAgents), configura os animadores de mensagens e ativa os capangas do segundo andar, filtrando-os por nome e adicionando-os a uma lista específica. Durante o jogo, a cada quadro, o código verifica se os capangas de um andar específico foram derrotados, removendo os que morreram e desencadeando ações caso todos os inimigos tenham sido eliminados. Para cada andar, há uma lista correspondente de capangas, gerenciada dinamicamente.
+O código implementa a lógica de progressão por fases no jogo, gerenciando inimigos (capangas) em diferentes andares de um prédio e reagindo à interação do jogador. Na inicialização, ele desativa todos os agentes de movimentação (NavMeshAgents), configura os animadores de mensagens e ativa os capangas do segundo andar, filtrando-os por nome e adicionando-os a uma lista específica. Durante o jogo, a cada quadro, o código verifica se os capangas de um andar específico foram derrotados, removendo os que morreram e desencadeando ações caso todos os inimigos tenham sido eliminados. Para cada andar, há uma lista correspondente de capangas, gerenciada dinamicamente.
 
 Quando todos os capangas de um andar são derrotados, ações específicas são executadas. Se for o andar 3 ou 4, uma cutscene é reproduzida, e mensagens temporárias são exibidas na tela. Em geral, quando não há mais capangas, todos os agentes são desativados, e uma animação de descida de escada é ativada. O sistema também gerencia a progressão do jogador por andares, detectando colisões com áreas específicas do mapa. Ao entrar em um novo andar, o jogador é posicionado corretamente, e uma validação da fase é acionada. Além disso, há lógica para transição entre andares especiais, como o uso de parkour, que ativa novos desafios e reconfigura as condições do jogo.
 
@@ -436,7 +436,7 @@ void Start()
         agent.enabled = true;
     }
 ```
- Esse código faz parte de um script que gerencia a interação entre o jogador e um vilão chamado "melo" em um jogo. Ele lida com a colisão entre o jogador e o vilão, aplica lógica de dano e gerencia a vitória do jogador. No início do jogo, na função Start, o script obtém referências aos componentes necessários, como a saúde do vilão (VidaVilao), o script de movimentação do vilão (MeloMovimentacao) e o Rigidbody do jogador para aplicar forças físicas.
+ Esse código faz parte de um script que gerencia a interação entre o jogador e o Melo. Ele lida com a colisão entre o jogador e o vilão, aplica lógica de dano e gerencia a vitória do jogador. No início do jogo, na função Start, o script obtém referências aos componentes necessários, como a saúde do vilão (VidaVilao), o script de movimentação do vilão (MeloMovimentacao) e o Rigidbody do jogador para aplicar forças físicas.
 
 Na função LateUpdate, que é chamada após Update, o código verifica se a vida do vilão chegou a zero. Se isso for verdade, a função Vitoria() é chamada, indicando que o jogador venceu a fase.
 
@@ -604,7 +604,7 @@ Por fim, a função Vitoria() é usada para definir o portal como ativo, permiti
         agent.enabled = true;
     }
 ```
-Esse código gerencia a ativação de uma habilidade especial ("super") de um personagem chamado Ronaldinho em um jogo. Ele usa componentes de Unity, como Rigidbody, Transform, Collider, e NavMeshAgent, além de manipular elementos de UI como sliders para indicar o progresso de carregamento da habilidade.
+Esse código gerencia a ativação de uma habilidade especial ("super") do Ronaldinho no jogo. Ele usa componentes de Unity, como Rigidbody, Transform, Collider, e NavMeshAgent, além de manipular elementos de UI como sliders para indicar o progresso de carregamento da habilidade.
 
 Na função Start, o script inicializa as variáveis de estado, obtém referências aos componentes necessários do personagem (Rigidbody e Transform), e configura o slider que representa o carregamento da habilidade especial. O carregamento é iniciado chamando StartChargingSuper, que prepara a habilidade para ser carregada. O slider é configurado para ter um valor máximo igual ao tempo de carga (chargeTime).
 

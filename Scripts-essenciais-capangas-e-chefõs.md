@@ -3,7 +3,6 @@ Scripts essenciais capangas e chefõs utilizados em várias fases
 # Capangas
 ## Capanga Segue Player e Morre
 ```C#
-capangasegueemorre
  void Start()
     {
         player = GameObject.FindGameObjectWithTag("Player");
@@ -187,6 +186,27 @@ capangasegueemorre
         Instantiate(prefab, transform.position, Quaternion.Euler(-90, 0, 0)); // Rotação de 90 graus no eixo Y
         yield return new WaitForSeconds(0.1f);
         Destroy(gameObject);
+        TentarInstanciarPrefab();
+    }
+
+    private void TentarInstanciarPrefab()
+    {
+        
+        float chance = Random.Range(0f, 1f);
+
+        
+        if (chance <= 0.25f)
+        {
+            GameObject prefab = Resources.Load<GameObject>("vida");
+
+            float diferençaY = 27.37f - 26.76837f;
+
+            Instantiate(prefab, new Vector3(transform.position.x, transform.position.y + diferençaY, transform.position.z), Quaternion.identity);
+            Debug.Log("Prefab instanciado com sucesso!");
+            
+            
+        }
+       
     }
 
     public void Resetou()
@@ -252,6 +272,8 @@ O código define o comportamento de um capanga em um jogo, incluindo sua movimen
 
 ### **Morte do Vilão:**
 - Quando a vida do capanga chega a zero, o método `VilaoMorreu()` é chamado. Ele para o movimento, desativa a animação de queda e ativa a animação de morte (`nocaute`). Após um tempo, o capanga morre, e um prefab de "morte" é instanciado. O capanga é então destruído após a animação.
+### **Instanciar Vida**
+- O método TentarInstanciarPrefab é usado para verificar se um prefab de vida será instanciado na posição de um capanga morto. Ele começa gerando um número aleatório entre 0 e 1 utilizando Random.Range(0f, 1f), que representa a chance de 0% a 100%. Se esse número for menor ou igual a 0,25 (25% de chance), o método carrega um prefab chamado "vida" a partir da pasta Resources. Depois, ajusta a posição vertical do prefab adicionando a diferença calculada entre dois valores no eixo Y (27.37 e 26.76837) à posição do capanga. Finalmente, o prefab é instanciado na posição ajustada e uma mensagem de debug confirma o sucesso da ação. Caso contrário, nada acontece. Esse método é útil para adicionar aleatoriedade ao jogo, dando ao jogador uma chance limitada de obter uma recompensa ao derrotar um capanga.
 
 ### **Patrulhamento:**
 - Se o jogador estiver invisível, o capanga patrulha pela área, indo de waypoint em waypoint, alterando sua velocidade para `patrolSpeed`. O capanga também altera a animação de "andando" conforme sua movimentação.
@@ -286,16 +308,10 @@ private void Start()
     }
 ```
 O código fornecido gerencia o nascimento dos capangas no jogo. Inicialmente, ele obtém referências aos componentes `VidaVilao` do vilão e `VidaPersonagem` do jogador. Com isso, o script utiliza o `InvokeRepeating` para chamar o método `SpawnCapanga()` a cada intervalo de tempo determinado pela variável `tempo`, iniciando após 1 segundo. Dentro do método `SpawnCapanga()`, é feita uma verificação para garantir que o vilão ainda esteja vivo, usando o valor da variável `morreuvilao` do vilão. Se o vilão estiver morto, o spawn dos capangas é interrompido e uma mensagem é exibida no console. Caso contrário, um ponto de spawn é escolhido aleatoriamente a partir do array `spawnpoints`, e um capanga é instanciado nessa posição com uma rotação de 90 graus no eixo Y. Esse capanga é então marcado com a tag `"capanga"` para facilitar sua identificação em outros scripts. Dessa forma, o script garante que os capangas sejam gerados enquanto o vilão estiver vivo e interrompe a geração quando o vilão morre.
-```C#
-```
-```C#
-```
-```C#
-```
-```C#
-```
 
-inimigos
+# Chefões
+## Fase 1 - Prédio - Melo
+```C#
 vidavilao
  void Start()
     {
@@ -372,9 +388,11 @@ vidavilao
             animatorvilao.SetBool("caiu", false);
         }
     }
+```
+sse script gerencia a vida de um vilão no jogo, incluindo o comportamento ao receber dano e ao morrer. No método Start, são inicializados os componentes necessários, como o Animator, o NavMeshAgent e o Rigidbody, além de definir os valores iniciais de vida e configurar o slider de interface que representa a vida do vilão. O método ReceberDanoVilao reduz a vida do vilão ao receber dano, atualiza a animação de "caiu" e toca um som de dor. Caso o vilão seja o personagem "Edmundo", é instanciado um prefab chamado "GosmaEdmundo" em um ponto específico. Além disso, se a vida do personagem principal (vidaPersonagem) chegar a zero, o movimento do Rigidbody do vilão é completamente travado usando RigidbodyConstraints.FreezeAll. Quando o vilão morre, o método VilaoMorreu para o movimento do NavMeshAgent, ajusta a velocidade para zero e ativa a animação de "nocaute". Novamente, o Rigidbody é travado, e o booleano morreuvilao é definido como verdadeiro. Caso o vilão não seja "Edmundo", um som associado à morte do chefe é tocado, utilizando a tag "somchefemorreu" para encontrar o objeto de som na cena. O método Resetou simplesmente redefine a animação de "caiu" para falso, permitindo que o vilão retome suas animações normais se ainda estiver vivo. Esse script integra ações visuais, sonoras e de lógica, criando uma interação rica ao lidar com o vilão no jogo.
 
-
-vilaoatacaplayer
+## Vilão Ataca Player
+```C#
 void Start()
     {
         // Referencia os componentes necessários
@@ -441,9 +459,21 @@ void Start()
         // Permite que o vilão ataque novamente
         podeatacar = true;
     }
+```
+Esse script gerencia o comportamento de ataque de um inimigo em relação ao jogador, considerando condições como distância, animações e ações específicas do jogador. No método Start, ele referencia componentes essenciais, como os scripts que controlam a vida do jogador (VidaPersonagem), a vida do vilão (VidaVilao), as animações (Animator), as ações do personagem (AçõesPersonagem) e a movimentação do jogador (MeloMovimentacao). Se o script de movimentação for encontrado, ele é usado posteriormente para verificar se o jogador está voando.
 
-vilaofase1
-melomovimentaçao
+No método Update, é constantemente medida a distância entre o inimigo e o jogador. Caso o jogo não tenha terminado (acabouojogo), o inimigo verifica se o jogador está dentro do alcance de ataque e se está voando (caso o script de movimentação exista). Além disso, é considerado se um sistema de "super" (superSystem) está ativo, impedindo ataques durante esse estado. Se as condições forem satisfeitas, a animação de ataque é ativada, e um método é chamado após 1 segundo para desativar a animação.
+
+O método AtacarOJogador realiza o ataque propriamente dito, verificando novamente a distância e se o jogador está voando. Caso o inimigo possa atacar (podeatacar), ele desativa essa possibilidade momentaneamente, chama o método VerificarDesvio para avaliar se o jogador conseguiu desviar do ataque e agende a reabilitação do ataque após 1 segundo.
+
+No método VerificarDesvio, o script verifica, por meio de uma função do script AçõesPersonagem, se o jogador está em estado de desvio. Caso contrário, ele aplica dano ao jogador utilizando o método ReceberDano do script VidaPersonagem. Caso o jogador tenha desviado, um log é exibido para indicar o sucesso no desvio.
+
+Os métodos NãoPodeAtacar e PodeAtacar são responsáveis por resetar o estado de ataque do inimigo. O primeiro desativa a animação de ataque, enquanto o segundo permite que o inimigo ataque novamente ao redefinir a variável podeatacar como verdadeira.
+
+Esse script garante uma interação dinâmica entre inimigo e jogador, considerando aspectos como posicionamento, estados do jogador e cooldowns para os ataques, além de gerenciar animações e ações específicas.
+
+### Chefão fase 1 - Melo Movimentação
+```C#
 void Start()
     {
         rb = GetComponent<Rigidbody>();
@@ -579,8 +609,29 @@ void Start()
         }
     }
 
-fase2
-vilaoolha player e vilaosegueplayer
+```
+Este script controla o comportamento de um inimigo voador que alterna entre voar e pousar, com mecânicas detalhadas de movimento, animações e reações a colisões. Na função Start, ele inicializa componentes essenciais como Rigidbody, NavMeshAgent, Animator e o script de vida (VidaVilao). Além disso, desativa a gravidade (indicando que começa no estado de voo), ativa o NavMeshAgent para permitir a navegação, e configura os tempos iniciais de voo e pouso antes de iniciar o ciclo de comportamento (CicloMosca) como uma corrotina.
+
+No método Update, o estado de voo (voando) é refletido na animação associada, mantendo a sincronia entre a lógica do comportamento e as animações.
+
+A corrotina CicloMosca gerencia o ciclo de voo e pouso. Enquanto o vilão não morrer, ela verifica o estado atual da mosca:
+
+Quando está voando, ela segue o jogador (SeguirPlayer) enquanto o tempo de voo restante não acabar. Caso o tempo acabe, a mosca inicia o pouso (Pousar).
+Quando está pousada, ela aguarda o tempo de pouso restante acabar. Ao final desse tempo, a mosca volta a voar suavemente (VoltarAVoarSuave).
+O método SeguirPlayer faz o inimigo se mover em direção ao jogador utilizando o NavMeshAgent, ajustando sua posição no eixo Y para manter a altura definida para o voo (alturaVoo). O som de voo é reproduzido durante esse movimento.
+
+A corrotina Pousar gerencia o processo de pouso. Ela interrompe o som de voo, ativa a animação de pouso, e após um breve tempo, define o estado do inimigo como pousado. Neste estado, ele pode receber dano, a gravidade é ativada, e o NavMeshAgent é desativado.
+
+O método TomarDano força a mosca a interromper seu pouso e voltar a voar imediatamente, zerando o tempo restante de pouso.
+
+A corrotina VoltarAVoarSuave é responsável por fazer a transição de pouso para voo de forma gradual. Ela ativa as condições de voo (desativa gravidade, habilita o NavMeshAgent) e ajusta suavemente a altura do inimigo até atingir o valor desejado.
+
+No evento de colisão (OnCollisionEnter), se a mosca colidir com o chão durante o pouso ou enquanto está pousada, ela verifica se já colidiu antes (jaColidiu) para evitar repetições. Ao colidir, ela instancia um prefab no ponto de impacto, reproduz o som de queda, e define que a colisão já foi processada.
+
+Esse script combina movimentação dinâmica, animações e interações físicas para criar um comportamento imersivo de um inimigo que alterna entre os estados de voo e pouso, reagindo de forma contextual ao ambiente e às ações do jogador.
+
+### Chefão fase 2 - Zida olha e investe no player
+```C#
  void Start()
     {
         // Inicializa a referência ao script de vida do vilão
@@ -760,8 +811,15 @@ vilaoolha player e vilaosegueplayer
         }
     }
 
-fase3
-vilaosegueeatacaplayer
+```
+Esse script controla a lógica de um vilão em um jogo, focando principalmente na realização de uma investida, no dano que ele recebe e em como ele interage com o jogador e outros objetos. Ao começar, o script busca referências importantes, como o Rigidbody para controlar a física do vilão, o Animator para as animações e o script de vida do vilão. No método Update, ele verifica a distância entre o vilão e o jogador. Se o jogador estiver dentro de um alcance definido e o vilão não estiver realizando uma investida, além de ter vida, a investida é iniciada através do método StartCharge. Nesse método, o vilão calcula a direção para o jogador, aplica uma força no Rigidbody para empurrá-lo nessa direção (no plano XZ, sem considerar a altura), ativa a animação de investida e um som associado. Durante a investida, o vilão é movido em direção ao jogador, com sua rotação ajustada para sempre olhar para ele.
+
+Se a investida for interrompida por colisões, como com uma parede, o vilão passa a olhar para o jogador por um tempo determinado. Esse comportamento é controlado no método StopCharge, que congela a física do vilão temporariamente, fazendo com que ele fique parado por alguns segundos. Após esse tempo, o vilão retoma a habilidade de se mover e a investida é finalizada. Caso o vilão colida com objetos como caixas, ele sofre dano e a força da investida aumenta. Se colidir com o jogador e o escudo do jogador não estiver ativo, o vilão causa dano ao jogador. Se o escudo estiver ativo, a investida é interrompida, o escudo é desativado e uma partícula é gerada no ponto de colisão.
+
+Quando a vida do vilão chega a zero, ele ativa um portal para a próxima fase e marca a fase como completada usando o PlayerPrefs. Esse script integra física, animações e interações de combate, gerando uma dinâmica entre o vilão e o jogador no jogo.
+
+### Chefão fase 3 - Edmundo segue e ataca player
+```C#
  void Start()
     {
         // Referencia os componentes necessários
@@ -816,10 +874,17 @@ vilaosegueeatacaplayer
             animator.SetBool("andando", false);
         }
     }
+```
+Esse script controla o comportamento de um vilão que persegue o jogador utilizando o NavMeshAgent no Unity. Na função Start(), o script inicializa algumas variáveis, como as referências ao script de vida do personagem (vidaPersonagemScript) e do vilão (vidaVilao). Também define a vida inicial do personagem como 3, e começa a corrotina ChasePlayer, que será responsável por fazer o vilão perseguir o jogador de forma intermitente.
 
+Dentro da corrotina ChasePlayer(), o vilão vai para o jogador usando o NavMeshAgent.SetDestination(), ou seja, ele define o destino como a posição do jogador. O vilão persegue o jogador por um intervalo de tempo (chaseInterval), e depois para de perseguir por um tempo (stopDuration). Esse comportamento de parar e retomar a perseguição é controlado pelos valores de isChasing, que alternam entre true (perseguindo) e false (parado), além de controlar se o NavMeshAgent está ativo ou parado com a propriedade navMeshAgent.isStopped.
 
-fase4
-oliviamoveelança
+No método Update(), o script chama a função Seguiranimar(), que é responsável por atualizar a animação do vilão com base na sua velocidade. Se a velocidade do NavMeshAgent for diferente de zero, ou seja, se o vilão estiver se movendo, a animação de andar (andando) é ativada. Caso contrário, a animação de andar é desativada, e o vilão "para" visualmente.
+
+Esse script é útil para dar um comportamento dinâmico ao vilão, permitindo que ele persiga o jogador de forma intermitente, ao mesmo tempo em que altera a animação com base no movimento.
+
+### Chefona fase 4 - Olívia lança e se movimenta
+```C#
 void Start()
     {
         animator = GetComponent<Animator>();
@@ -938,8 +1003,24 @@ void Start()
         StartCoroutine(MoverEntreWaypoints());  // Inicia o movimento entre os waypoints
     }
 
+```
+Este script controla o comportamento de um vilão que se move entre waypoints e pode lançar caixas periodicamente para o jogador. O vilão também gira em direção ao jogador enquanto realiza essas ações.
 
-caixadanonoplayer
+Na função Start(), o script obtém as referências para o Animator e Rigidbody, essenciais para controlar as animações de movimento e a física do vilão.
+
+A corrotina MoverEntreWaypoints() faz o vilão se mover aleatoriamente entre pontos de forma contínua, desde que ele não esteja morto (indicado por vidaVilao.morreuvilao). A cada iteração, o vilão escolhe um waypoint aleatório (mas diferente do anterior), e se move até esse ponto. Durante esse movimento, ele ajusta sua rotação para sempre olhar na direção do próximo ponto e ativa a animação de "andar". Quando o vilão chega ao waypoint, a animação de andar é desativada, e ele aguarda um intervalo de 5 segundos antes de continuar.
+
+Caso o vilão tenha a permissão de lançar caixas (podeLancar), ele entra na corrotina LançarCaixaPeriodicamente(), que verifica se o vilão pode lançar uma caixa. Caso possa, o vilão executa a animação de "lançar" e, durante a animação, continua a girar em direção ao jogador através da corrotina RotacionarDuranteAnimacao(). Essa rotação é feita suavemente utilizando Quaternion.Slerp().
+
+A função LançarCaixa() é responsável por instanciar a caixa, aplicando uma força nela para lançar na direção do jogador. A caixa é instanciada no ponto de spawn, e após ser lançada, é descartada (caixa = null).
+
+O método AtivarMovimentoEAção() ativa a capacidade do vilão de lançar caixas e inicia a movimentação entre os waypoints, permitindo que o vilão execute essas ações em sequência.
+
+O comportamento global é focado em movimentação entre waypoints de forma aleatória, interação com o jogador ao lançar caixas, e rotação contínua para manter o vilão sempre virado para o jogador.
+
+### Caixa dano no Player
+
+```C#
 void Start()
     {
         player = GameObject.FindGameObjectWithTag("Player");
@@ -965,3 +1046,12 @@ void Start()
             jaColidiu = true;
         }
     }
+```
+O script começa no método Start(), onde ele encontra o jogador no cenário utilizando a tag "Player" e obtém uma referência ao componente VidaPersonagem do jogador. Isso permite que o script altere a vida do jogador quando ocorre uma colisão.
+
+No método OnCollisionEnter(Collision other), que é chamado sempre que o objeto com esse script colide com outro, ele verifica o tipo de colisão. Se o objeto colidido for o jogador, e a colisão ainda não tiver ocorrido (verificado pela variável jaColidiu), o script chama o método ReceberDano(1) no script de vida do jogador, reduzindo a vida do jogador em 1. Após isso, a variável jaColidiu é definida como true, garantindo que o evento de colisão não seja executado novamente. Em seguida, o script carrega um prefab chamado "Bombadedinehirobow" da pasta Resources e o instancia na posição do jogador, provavelmente representando uma explosão ou efeito visual. Após a criação do prefab, o objeto que colidiu é destruído.
+
+Se o objeto colidido for um outro tipo de objeto, com a tag "outroobj" ou "bomba", o código simplesmente define jaColidiu como true, evitando que a colisão seja processada novamente, mas sem realizar nenhuma outra ação. Isso impede que a lógica de dano ou efeito seja aplicada mais de uma vez na mesma colisão.
+
+Esse script, portanto, gerencia colisões com o jogador, causando dano e gerando efeitos visuais, além de garantir que a colisão só seja tratada uma vez. Ele também lida com colisões com outros objetos, mas sem realizar ações adicionais, apenas registrando que a colisão aconteceu.
+

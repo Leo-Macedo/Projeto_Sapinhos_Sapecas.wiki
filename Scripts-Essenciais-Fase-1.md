@@ -446,5 +446,174 @@ A força de recuo é calculada com base na direção do jogador em relação ao 
 
 Por fim, a função Vitoria() é usada para definir o portal como ativo, permitindo a transição para a próxima fase, e salva um valor em PlayerPrefs indicando que o prédio foi completado, o que pode ser usado para gerenciar o progresso do jogador no jogo.
 
+# SAPULÃO
 
+```C#
+ void Start()
+    {
+        rb = ronaldinho.GetComponent<Rigidbody>();
+        transformRonaldinho = ronaldinho.GetComponent<Transform>();
+        corInicial = slider.color; // Guarda a cor inicial do slider
 
+        StartChargingSuper();
+
+        // Inicializa o slider
+        superSlider.maxValue = chargeTime;
+        superSlider.value = 0f;
+    }
+
+    void Update()
+    {
+        CarregarSuper();
+    }
+
+    private void CarregarSuper()
+    {
+        if (isCharging)
+        {
+            currentChargeTime += Time.deltaTime;
+            superSlider.value = currentChargeTime;
+
+            if (currentChargeTime >= chargeTime)
+            {
+                isCharging = false;
+                isSuperReady = true;
+                slider.color = corSuper;
+                superSlider.transform.localScale += new Vector3(0.2f, 0.2f, 0.2f);
+                Debug.Log("Super carregado e pronto para ativar!");
+            }
+        }
+
+        if (isSuperReady && Input.GetKeyDown(KeyCode.R) && podeUtar)
+        {
+            ActivateSuper();
+        }
+
+        if (isSuperActive)
+        {
+            currentChargeTime = 0f;
+            superSlider.value = 0f;
+
+            Invoke("DeactivateSuper", 3);
+        }
+    }
+
+    public void StartChargingSuper()
+    {
+        isCharging = true;
+        currentChargeTime = 0f;
+        superSlider.value = currentChargeTime;
+        isSuperReady = false;
+        isSuperActive = false;
+        slider.color = corInicial;
+    }
+
+    private void ActivateSuper()
+    {
+        if (isSuperReady)
+        {
+            Debug.Log("Super ativado!");
+            sapulaoPulo.Play();
+            slider.color = corInicial;
+            superSlider.transform.localScale -= new Vector3(0.2f, 0.2f, 0.2f);
+
+            isSuperActive = true;
+            isSuperReady = false;
+
+            Physics.IgnoreLayerCollision(camadaRonaldinho, camadaCapangas, true);
+
+            Pular(multiplicadorSuper);
+
+            GameObject prefab = Resources.Load<GameObject>("Sapulao2");
+            Instantiate(prefab, ponto2.position, ponto2.rotation);
+
+        }
+    }
+
+    private void DeactivateSuper()
+    {
+        Debug.Log("Super desativado!");
+        isSuperActive = false;
+
+        Physics.IgnoreLayerCollision(camadaRonaldinho, camadaCapangas, false);
+
+        StartChargingSuper();
+    }
+
+    private void Pular(float multiplicador = 1f)
+    {
+        rb.AddForce(Vector3.up * 10f * multiplicador, ForceMode.Impulse);
+        Debug.Log("Pulo ativado com multiplicador: " + multiplicador);
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (collision.gameObject.CompareTag("Chao") && isSuperActive)
+        {
+            StartCoroutine(AplicarForcaCapangas());
+        }
+    }
+
+    private IEnumerator AplicarForcaCapangas()
+    {
+        GameObject prefab = Resources.Load<GameObject>("Chao");
+        Instantiate(prefab, ponto.position, ponto.rotation);
+        sapulaoQueda.Play();
+        yield return new WaitForSeconds(0.1f);
+
+        Collider[] capangas = Physics.OverlapSphere(
+            transformRonaldinho.position,
+            raioDetectarCapangas
+        );
+        foreach (var col in capangas)
+        {
+            if (col.CompareTag("capanga"))
+            {
+                NavMeshAgent agent = col.GetComponent<NavMeshAgent>();
+                Rigidbody capangaRb = col.GetComponent<Rigidbody>();
+                CapangaSegueEMorre capangaSegueEMorre = col.GetComponent<CapangaSegueEMorre>();
+
+                if (agent != null)
+                {
+                    agent.enabled = false; // Desativa temporariamente o NavMeshAgent
+                }
+
+                if (capangaRb != null)
+                {
+                    Vector3 direcaoParaTras = (
+                        col.transform.position - transformRonaldinho.position
+                    ).normalized;
+                    Vector3 forcaTotal = (direcaoParaTras * forcaTras) + (Vector3.up * forcaCima);
+
+                    capangaRb.AddForce(forcaTotal, ForceMode.Impulse);
+                    capangaSegueEMorre.GetComponent<CapangaSegueEMorre>().ReceberDanoCapanga(2);
+                    Debug.Log("Capanga empurrado para trás e para cima com força diagonal!");
+                }
+
+                if (agent != null)
+                {
+                    StartCoroutine(ReativarNavMeshAgent(agent));
+                }
+            }
+        }
+    }
+
+    private IEnumerator ReativarNavMeshAgent(NavMeshAgent agent)
+    {
+        yield return new WaitForSeconds(3f); // Tempo para reativar o NavMeshAgent após o super
+        agent.enabled = true;
+    }
+```
+Esse código gerencia a ativação de uma habilidade especial ("super") de um personagem chamado Ronaldinho em um jogo. Ele usa componentes de Unity, como Rigidbody, Transform, Collider, e NavMeshAgent, além de manipular elementos de UI como sliders para indicar o progresso de carregamento da habilidade.
+
+Na função Start, o script inicializa as variáveis de estado, obtém referências aos componentes necessários do personagem (Rigidbody e Transform), e configura o slider que representa o carregamento da habilidade especial. O carregamento é iniciado chamando StartChargingSuper, que prepara a habilidade para ser carregada. O slider é configurado para ter um valor máximo igual ao tempo de carga (chargeTime).
+
+A função Update é chamada a cada quadro e gerencia o carregamento e ativação da habilidade. Se isCharging for verdadeiro, o tempo de carga (currentChargeTime) é incrementado com o tempo que passa desde o último quadro. Quando a carga atinge ou ultrapassa chargeTime, a habilidade é considerada pronta, e isSuperReady é definido como verdadeiro, alterando a cor do slider e aumentando seu tamanho para indicar que a habilidade está disponível.
+
+Se isSuperReady for verdadeiro e o jogador pressionar a tecla R enquanto podeUtar for verdadeiro, a função ActivateSuper é chamada. Isso desativa o agente de navegação dos inimigos (capangas), aplica uma força de pulo ao jogador com um multiplicador de força, e instância um prefab de efeito visual em um ponto específico. A habilidade fica ativa por 3 segundos, e o método DeactivateSuper é chamado após esse tempo para reverter as mudanças, como reativar a colisão com os capangas e reiniciar o carregamento da habilidade.
+
+Na função OnCollisionEnter, se o jogador colidir com o chão enquanto a habilidade estiver ativa, o método AplicarForcaCapangas é chamado. Esse método instancia um prefab de efeito no chão e aplica uma força para trás e para cima nos capangas ao redor do jogador. Ele usa Physics.OverlapSphere para detectar os capangas em um raio de detecção e aplica a força em cada um, desativando temporariamente seu NavMeshAgent e aplicando dano usando o método ReceberDanoCapanga. Após 3 segundos, o agente de navegação é reativado através de uma corrotina ReativarNavMeshAgent.
+
+O método Pular é responsável por aplicar uma força de pulo ao jogador, usando o componente Rigidbody. Já o método StartChargingSuper reseta as variáveis de estado para começar o carregamento da habilidade novamente, e o método DeactivateSuper desativa a habilidade, revertendo as alterações feitas durante a ativação.
+
+Em resumo, esse script gerencia o carregamento, ativação e efeito de uma habilidade especial de um personagem, aplicando dano aos inimigos ao seu redor e controlando o estado de suas habilidades e efeitos visuais no jogo.

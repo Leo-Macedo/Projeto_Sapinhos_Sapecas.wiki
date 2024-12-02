@@ -463,3 +463,62 @@ açoes  void Start()
 ```
 O código descreve um sistema de ações de combate para o personagem, incluindo animações associadas a socos, chutes, emotes, desvios e ataques a capangas. No início, o método Start obtém o componente Animator e verifica se ele está presente, gerando um erro no console se não for encontrado. No método Update, são verificadas as entradas do jogador: se o botão esquerdo do mouse é pressionado, a animação de soco é acionada, mas apenas se o método PodeDarSoco() retornar true. A tecla E aciona a animação de chute, a tecla T ativa um emote específico e a tecla Q inicia o desvio, que aciona a animação de desvio e começa uma corrotina para interromper o desvio após 1,2 segundos. O desvio é controlado pela variável estadesviando, que é definida como false após o término do desvio. No que se refere aos capangas, quando o jogador executa um soco ou chute, o método DarDanoCapanga é chamado. Ele encontra o capanga mais próximo usando a função EncontrarCapangaMaisProximo, calcula a distância até ele e, se o capanga estiver dentro do alcance do ataque, aplica dano através do método ReceberDanoCapanga. A variável podeMatarCapanga controla a possibilidade de atacar o capanga e, após o ataque, a função ResetarPodeMatarCapanga é chamada para permitir futuros ataques. O som do soco ou chute é tocado quando a respectiva ação é executada, utilizando o método SomSocoeChute. A flag estadesviando indica se o personagem está em desvio no momento. Esse sistema cria uma mecânica de combate onde o jogador pode atacar, desviar e interagir com os capangas no jogo, com animações e sons que respondem às ações do jogador.
 
+# Ganhar Vida
+```C#
+private void OnTriggerEnter(Collider other)
+    {
+        if (other.gameObject.CompareTag("Player"))
+        {
+            VidaPersonagem vidaPersonagem = other.gameObject.GetComponent<VidaPersonagem>();
+
+            if (vidaPersonagem == null)
+            {
+                return;
+            }
+
+            if (vidaPersonagem.vidaAtual <= 2)
+            {
+                vidaPersonagem.vidaAtual += 1;
+
+                GameObject prefab = Resources.Load<GameObject>("cura");
+                if (prefab != null)
+                {
+                    Instantiate(prefab, transform.position, Quaternion.identity);
+                    Debug.Log("Prefab instanciado com sucesso!");
+                }
+                else
+                {
+                    Debug.LogWarning("Prefab 'cura' não encontrado em Resources!");
+                }
+
+                GameObject sireneObj = GameObject.FindWithTag("curasom");
+                if (sireneObj != null)
+                {
+                    AudioSource sireneAudio = sireneObj.GetComponent<AudioSource>();
+                    if (sireneAudio != null)
+                    {
+                        sireneAudio.Play();
+                    }
+                }
+
+                Destroy(gameObject);
+
+                if (transform.parent != null)
+                {
+                    Destroy(transform.parent.gameObject);
+                }
+            }
+        }
+    }
+```
+O script implementa uma lógica para um objeto no jogo que fornece cura ao jogador quando ele entra em sua área de detecção. O método OnTriggerEnter(Collider other) é acionado sempre que outro objeto entra no trigger do objeto ao qual esse script está anexado.
+
+Primeiro, o método verifica se o objeto que entrou no trigger tem a tag "Player". Caso positivo, ele tenta obter o componente VidaPersonagem do jogador para acessar informações sobre a vida do personagem. Se o componente não for encontrado (indicando que o objeto não tem um script de vida), o método é encerrado.
+
+Se o jogador tiver menos ou igual a 2 pontos de vida, o script aumenta a vida em 1 e realiza uma série de ações adicionais. Ele tenta carregar um prefab chamado "cura" da pasta Resources. Se o prefab for encontrado, é instanciado na posição do objeto com o script, e uma mensagem de sucesso é registrada no console. Caso contrário, uma mensagem de aviso é exibida no console informando que o prefab não foi localizado.
+
+Em seguida, o script busca um objeto com a tag "curasom", presumivelmente associado a um som de cura. Se o objeto for encontrado e possuir um componente AudioSource, o som é reproduzido.
+
+Após essas ações, o objeto responsável pela cura é destruído com Destroy(gameObject). Caso esse objeto tenha um objeto pai, o script também destrói o objeto pai usando Destroy(transform.parent.gameObject).
+
+Em resumo, o script serve para implementar uma lógica de cura ao jogador, com efeitos visuais e sonoros, garantindo que as ações só ocorram se o jogador estiver abaixo de um limite de vida e que os objetos de cura sejam removidos após o uso.

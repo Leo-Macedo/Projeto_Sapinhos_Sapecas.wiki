@@ -1,7 +1,6 @@
 Scripts essenciasi para os personagens jogáveis do jogo
-# Movimentação do Personagem
+# MOVIMENTAÇÃO DO PERSONAGEM
 ```C#
-movimentacao
  private void Awake()
     {
         BancoDeDados bancoDeDados = new BancoDeDados();
@@ -185,11 +184,10 @@ movimentacao
     }
 
 ```
-O código gerencia a movimentação, ações e interações de um personagem jogável no Unity. No início, o script configura o banco de dados e carrega os dados do personagem. A movimentação do personagem é controlada pelas entradas horizontais e verticais, ajustando a direção com base na posição da câmera. O personagem pode andar e correr, sendo que a corrida é ativada quando o jogador segura a tecla "LeftShift". O personagem também pode rotacionar com base no movimento do mouse no eixo X. Para pular, o script verifica se o personagem está no chão usando um OverlapSphere e, se estiver, o jogador pode acionar o pulo com a tecla de pulo. Além disso, ao pressionar a tecla "T", o personagem executa um emote específico. Em relação a salvar e deletar, o script permite que os dados sejam salvos ou deletados ao pressionar as teclas "L" e "O", respectivamente. Também há sons para os passos e ociosidade, que são tocados aleatoriamente dependendo da ação do personagem. Quando o personagem entra em colisão com um objeto marcado como "voltar", o script faz a transição para a cena inicial, desativando a movimentação e acionando uma animação de fade. Para ajudar na visualização de colisões, o código desenha uma esfera vermelha com Gizmos, representando a área de verificação de colisão com o chão. Em resumo, o código oferece um controle completo para o personagem jogável, incluindo movimentação, animações, interações e transições de cena, com suporte para salvar e deletar dados do jogador.
+O código gerencia a movimentação, ações e interações do personagem jogável no jogo. A movimentação do personagem é controlada pelas entradas horizontais e verticais, ajustando a direção com base na posição da câmera. O personagem pode andar e correr, sendo que a corrida é ativada quando o jogador segura a tecla "LeftShift". O personagem também pode rotacionar com base no movimento do mouse no eixo X. Para pular, o script verifica se o personagem está no chão usando um OverlapSphere e, se estiver, o jogador pode acionar o pulo com a tecla de pulo. Além disso, ao pressionar a tecla "T", o personagem executa um emote específico. Quando o personagem entra em colisão com um objeto marcado como "voltar", o script faz a transição para a cena inicial, desativando a movimentação e acionando uma animação de fade. Para ajudar na visualização de colisões, o código desenha uma esfera vermelha com Gizmos, representando a área de verificação de colisão com o chão. Em resumo, o código oferece um controle completo para o personagem jogável, incluindo movimentação, animações, interações e transições de cena, com suporte para salvar e deletar dados do jogador.
 
-# Balançar Linguada
+# BALANÇAR LINGUADA
 ```C#
-linguada
  void Start()
     {
         animator = GetComponent<Animator>();
@@ -276,7 +274,7 @@ linguada
         lr.SetPosition(1, swingPoint);
     }
 ```
-O código gerencia a mecânica de uma língua (ou corda) usada para balançar e puxar o jogador para diferentes pontos, permitindo que o personagem se mova para áreas inacessíveis. No início, o script configura o Animator e o Rigidbody do jogador, além de definir a curva de largura da linha da língua e o multiplicador da largura. No método LateUpdate, ele chama a função que desenha a linha, enquanto no Update, ele verifica se o jogador pressionou ou soltou a tecla para iniciar ou parar o balançar.
+O código gerencia a mecânica da linguada usada para balançar e puxar o jogador para diferentes pontos, permitindo que o personagem se mova para áreas inacessíveis. No início, o script configura o Animator e o Rigidbody do jogador, além de definir a curva de largura da linha da língua e o multiplicador da largura. No método LateUpdate, ele chama a função que desenha a linha, enquanto no Update, ele verifica se o jogador pressionou ou soltou a tecla para iniciar ou parar o balançar.
 
 Ao pressionar a tecla de balançar (arma de grappling), o código faz um Raycast para detectar um ponto onde a língua pode se prender. Se a colisão for bem-sucedida, o ponto de balançar é definido e o movimento de puxar começa, com o som sendo tocado. A linha da língua é desenhada com o LineRenderer, e o jogador é puxado até o ponto de balançar, com a velocidade sendo controlada. Quando o jogador chega no ponto de balançar, o movimento é interrompido. Se o jogador soltar a tecla de balançar, a língua é recolhida e a linha é removida.
 
@@ -284,9 +282,8 @@ O movimento da língua é suavizado pela função Vector3.Lerp, fazendo a linha 
 
 Em resumo, o script implementa uma mecânica de grappling para balançar e puxar o personagem, controlando tanto a física do movimento quanto a visualização da linha com o LineRenderer, além de gerir as animações e os sons associados ao movimento.
 
-# Vida do Personagem
+# VIDA DO PERSONAGEM
 ```C#
-vida
  void Start()
     {
         vidaInicial = vidaAtual;
@@ -345,7 +342,7 @@ vida
         animator.SetBool("caiu", false);
     }
 ```
-O código gerencia a vida de um personagem no jogo, exibindo corações na interface de usuário para representar a quantidade de vida restante e acionando animações relacionadas a danos e quedas.
+O código gerencia a vida do personagem no jogo, exibindo corações na interface de usuário para representar a quantidade de vida restante e acionando animações relacionadas a danos.
 
 No início (`Start`), o valor da vida atual é inicializado, juntamente com a animação e o `Rigidbody` do personagem. A variável `vidaAnterior` é definida como o valor arredondado de `vidaAtual` para permitir a verificação de mudanças na vida. O método `Update` chama a função `AtualizarCorações` a cada frame para atualizar a interface de usuário.
 
@@ -355,10 +352,10 @@ A função `ReceberDano` é responsável por reduzir a vida do personagem ao ser
 
 Em resumo, o código gerencia a vida do personagem, mostrando visualmente a quantidade de vida com corações e reagindo a danos com animações e sons, além de garantir que a vida não caia abaixo de 0.
 
-# Ações do Personagem
+# AÇÕES DO PERSONAGEM
 
 ```C#
-açoes  void Start()
+void Start()
     {
         animator = GetComponent<Animator>();
         if (animator == null)
@@ -463,7 +460,7 @@ açoes  void Start()
 ```
 O código descreve um sistema de ações de combate para o personagem, incluindo animações associadas a socos, chutes, emotes, desvios e ataques a capangas. No início, o método Start obtém o componente Animator e verifica se ele está presente, gerando um erro no console se não for encontrado. No método Update, são verificadas as entradas do jogador: se o botão esquerdo do mouse é pressionado, a animação de soco é acionada, mas apenas se o método PodeDarSoco() retornar true. A tecla E aciona a animação de chute, a tecla T ativa um emote específico e a tecla Q inicia o desvio, que aciona a animação de desvio e começa uma corrotina para interromper o desvio após 1,2 segundos. O desvio é controlado pela variável estadesviando, que é definida como false após o término do desvio. No que se refere aos capangas, quando o jogador executa um soco ou chute, o método DarDanoCapanga é chamado. Ele encontra o capanga mais próximo usando a função EncontrarCapangaMaisProximo, calcula a distância até ele e, se o capanga estiver dentro do alcance do ataque, aplica dano através do método ReceberDanoCapanga. A variável podeMatarCapanga controla a possibilidade de atacar o capanga e, após o ataque, a função ResetarPodeMatarCapanga é chamada para permitir futuros ataques. O som do soco ou chute é tocado quando a respectiva ação é executada, utilizando o método SomSocoeChute. A flag estadesviando indica se o personagem está em desvio no momento. Esse sistema cria uma mecânica de combate onde o jogador pode atacar, desviar e interagir com os capangas no jogo, com animações e sons que respondem às ações do jogador.
 
-# Ganhar Vida
+# GANHAR VIDA
 ```C#
 private void OnTriggerEnter(Collider other)
     {
@@ -511,7 +508,7 @@ private void OnTriggerEnter(Collider other)
         }
     }
 ```
-O script implementa uma lógica para um objeto no jogo que fornece cura ao jogador quando ele entra em sua área de detecção. O método OnTriggerEnter(Collider other) é acionado sempre que outro objeto entra no trigger do objeto ao qual esse script está anexado.
+O script implementa uma lógica para um objeto no jogo (vida) que fornece cura ao jogador quando ele entra em sua área de detecção. O método OnTriggerEnter(Collider other) é acionado sempre que outro objeto entra no trigger do objeto ao qual esse script está anexado.
 
 Primeiro, o método verifica se o objeto que entrou no trigger tem a tag "Player". Caso positivo, ele tenta obter o componente VidaPersonagem do jogador para acessar informações sobre a vida do personagem. Se o componente não for encontrado (indicando que o objeto não tem um script de vida), o método é encerrado.
 

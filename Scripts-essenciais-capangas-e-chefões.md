@@ -258,7 +258,7 @@ Scripts essenciais capangas e chefõs utilizados em várias fases
         }
     }
 ```
-O código define o comportamento de um capanga em um jogo, incluindo sua movimentação, ataque e morte, interações com o jogador e patrulhamento em áreas específicas. 
+O código define o comportamento do capanga no jogo, incluindo sua movimentação, ataque e morte, interações com o jogador e patrulhamento em áreas específicas. 
 
 ### **Componentes e Inicialização:**
 - No método `Start()`, o capanga encontra o jogador, inicializa o `NavMeshAgent` (para movimentação), o `Animator` (para animações) e o `Rigidbody` (para física). Além disso, o capanga obtém informações sobre a vida do personagem jogador e inicializa o slider de vida do vilão.

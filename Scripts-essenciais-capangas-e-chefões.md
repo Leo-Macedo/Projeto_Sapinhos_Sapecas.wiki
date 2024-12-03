@@ -1,7 +1,7 @@
 Scripts essenciais capangas e chefõs utilizados em várias fases
 
-# Capangas
-## Capanga Segue Player e Morre
+# CAPANGA
+## CAPANGA SEGUE PLAYER E MORRE
 ```C#
  void Start()
     {
@@ -283,7 +283,7 @@ O código define o comportamento de um capanga em um jogo, incluindo sua movimen
 
 Em resumo, o capanga tem várias funcionalidades, incluindo a busca pelo jogador mais próximo, ataques, reação a dano, morte e patrulhamento quando necessário. Ele utiliza animações para cada ação, como andar, atacar, cair e morrer, além de interagir com diferentes estados do jogador (visibilidade, dano, etc.).
 
-## Nascer Capanga
+## NASCER CAPANGA
 
 ```C#
 nascercapanga
@@ -391,7 +391,7 @@ vidavilao
 ```
 Esse script gerencia a vida de um vilão no jogo, incluindo o comportamento ao receber dano e ao morrer. No método Start, são inicializados os componentes necessários, como o Animator, o NavMeshAgent e o Rigidbody, além de definir os valores iniciais de vida e configurar o slider de interface que representa a vida do vilão. O método ReceberDanoVilao reduz a vida do vilão ao receber dano, atualiza a animação de "caiu" e toca um som de dor. Caso o vilão seja o personagem "Edmundo", é instanciado um prefab chamado "GosmaEdmundo" em um ponto específico. Além disso, se a vida do personagem principal (vidaPersonagem) chegar a zero, o movimento do Rigidbody do vilão é completamente travado usando RigidbodyConstraints.FreezeAll. Quando o vilão morre, o método VilaoMorreu para o movimento do NavMeshAgent, ajusta a velocidade para zero e ativa a animação de "nocaute". Novamente, o Rigidbody é travado, e o booleano morreuvilao é definido como verdadeiro. Caso o vilão não seja "Edmundo", um som associado à morte do chefe é tocado, utilizando a tag "somchefemorreu" para encontrar o objeto de som na cena. O método Resetou simplesmente redefine a animação de "caiu" para falso, permitindo que o vilão retome suas animações normais se ainda estiver vivo. Esse script integra ações visuais, sonoras e de lógica, criando uma interação rica ao lidar com o vilão no jogo.
 
-## Vilão Ataca Player
+## VILÃO ATACA PLAYER
 ```C#
 void Start()
     {
@@ -472,7 +472,7 @@ Os métodos NãoPodeAtacar e PodeAtacar são responsáveis por resetar o estado 
 
 Esse script garante uma interação dinâmica entre inimigo e jogador, considerando aspectos como posicionamento, estados do jogador e cooldowns para os ataques, além de gerenciar animações e ações específicas.
 
-### Chefão fase 1 - Melo Movimentação
+### CHEFÃO FASE 1 - MELO MOVIMENTAÇÃO
 ```C#
 void Start()
     {
@@ -630,7 +630,7 @@ No evento de colisão (OnCollisionEnter), se a mosca colidir com o chão durante
 
 Esse script combina movimentação dinâmica, animações e interações físicas para criar um comportamento imersivo de um inimigo que alterna entre os estados de voo e pouso, reagindo de forma contextual ao ambiente e às ações do jogador.
 
-### Chefão fase 2 - Zida olha e investe no player
+### CHEFÃO FASE 2 - ZIDA OLHA E INVESTE NO PLAYER
 ```C#
  void Start()
     {
@@ -818,7 +818,7 @@ Se a investida for interrompida por colisões, como com uma parede, o vilão pas
 
 Quando a vida do vilão chega a zero, ele ativa um portal para a próxima fase e marca a fase como completada usando o PlayerPrefs. Esse script integra física, animações e interações de combate, gerando uma dinâmica entre o vilão e o jogador no jogo.
 
-### Chefão fase 3 - Edmundo segue e ataca player
+### CHEFÃO FASE 3 - EDMUNDO SEGUE E ATACA PLAYER
 ```C#
  void Start()
     {
@@ -883,7 +883,7 @@ No método Update(), o script chama a função Seguiranimar(), que é responsáv
 
 Esse script é útil para dar um comportamento dinâmico ao vilão, permitindo que ele persiga o jogador de forma intermitente, ao mesmo tempo em que altera a animação com base no movimento.
 
-### Chefona fase 4 - Olívia lança e se movimenta
+### CHEFONA FASE 4 - OLÍVIA LANÇA E SE MOVIMENTA
 ```C#
 void Start()
     {
@@ -1018,7 +1018,7 @@ O método AtivarMovimentoEAção() ativa a capacidade do vilão de lançar caixa
 
 O comportamento global é focado em movimentação entre waypoints de forma aleatória, interação com o jogador ao lançar caixas, e rotação contínua para manter o vilão sempre virado para o jogador.
 
-### Caixa dano no Player
+### CAIXA DANO NO PLAYER
 
 ```C#
 void Start()

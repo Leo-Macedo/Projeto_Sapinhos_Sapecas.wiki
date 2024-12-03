@@ -812,7 +812,7 @@ Esse script combina movimentação dinâmica, animações e interações física
     }
 
 ```
-Esse script controla a lógica de um vilão no jogo, focando principalmente na realização de uma investida, no dano que ele recebe e em como ele interage com o jogador e outros objetos. Ao começar, o script busca referências importantes, como o Rigidbody para controlar a física do vilão, o Animator para as animações e o script de vida do vilão. No método Update, ele verifica a distância entre o vilão e o jogador. Se o jogador estiver dentro de um alcance definido e o vilão não estiver realizando uma investida, além de ter vida, a investida é iniciada através do método StartCharge. Nesse método, o vilão calcula a direção para o jogador, aplica uma força no Rigidbody para empurrá-lo nessa direção (no plano XZ, sem considerar a altura), ativa a animação de investida e um som associado. Durante a investida, o vilão é movido em direção ao jogador, com sua rotação ajustada para sempre olhar para ele.
+Esse script controla a lógica do Zida no jogo, focando principalmente na realização de uma investida, no dano que ele recebe e em como ele interage com o jogador e outros objetos. Ao começar, o script busca referências importantes, como o Rigidbody para controlar a física do vilão, o Animator para as animações e o script de vida do vilão. No método Update, ele verifica a distância entre o vilão e o jogador. Se o jogador estiver dentro de um alcance definido e o vilão não estiver realizando uma investida, além de ter vida, a investida é iniciada através do método StartCharge. Nesse método, o vilão calcula a direção para o jogador, aplica uma força no Rigidbody para empurrá-lo nessa direção (no plano XZ, sem considerar a altura), ativa a animação de investida e um som associado. Durante a investida, o vilão é movido em direção ao jogador, com sua rotação ajustada para sempre olhar para ele.
 
 Se a investida for interrompida por colisões, como com uma parede, o vilão passa a olhar para o jogador por um tempo determinado. Esse comportamento é controlado no método StopCharge, que congela a física do vilão temporariamente, fazendo com que ele fique parado por alguns segundos. Após esse tempo, o vilão retoma a habilidade de se mover e a investida é finalizada. Caso o vilão colida com objetos como caixas, ele sofre dano e a força da investida aumenta. Se colidir com o jogador e o escudo do jogador não estiver ativo, o vilão causa dano ao jogador. Se o escudo estiver ativo, a investida é interrompida, o escudo é desativado e uma partícula é gerada no ponto de colisão.
 
@@ -875,7 +875,7 @@ Quando a vida do vilão chega a zero, ele ativa um portal para a próxima fase e
         }
     }
 ```
-Esse script controla o comportamento de um vilão que persegue o jogador utilizando o NavMeshAgent no Unity. Na função Start(), o script inicializa algumas variáveis, como as referências ao script de vida do personagem (vidaPersonagemScript) e do vilão (vidaVilao). Também define a vida inicial do personagem como 3, e começa a corrotina ChasePlayer, que será responsável por fazer o vilão perseguir o jogador de forma intermitente.
+Esse script controla o comportamento do Edmundo que persegue o jogador utilizando o NavMeshAgent. Na função Start(), o script inicializa algumas variáveis, como as referências ao script de vida do personagem (vidaPersonagemScript) e do vilão (vidaVilao). Também define a vida inicial do personagem como 3, e começa a corrotina ChasePlayer, que será responsável por fazer o vilão perseguir o jogador de forma intermitente.
 
 Dentro da corrotina ChasePlayer(), o vilão vai para o jogador usando o NavMeshAgent.SetDestination(), ou seja, ele define o destino como a posição do jogador. O vilão persegue o jogador por um intervalo de tempo (chaseInterval), e depois para de perseguir por um tempo (stopDuration). Esse comportamento de parar e retomar a perseguição é controlado pelos valores de isChasing, que alternam entre true (perseguindo) e false (parado), além de controlar se o NavMeshAgent está ativo ou parado com a propriedade navMeshAgent.isStopped.
 
@@ -1004,7 +1004,7 @@ void Start()
     }
 
 ```
-Este script controla o comportamento de um vilão que se move entre waypoints e pode lançar caixas periodicamente para o jogador. O vilão também gira em direção ao jogador enquanto realiza essas ações.
+Este script controla o comportamento da Olívia que se move entre waypoints e pode lançar caixas periodicamente para o jogador. Ela também gira em direção ao jogador enquanto realiza essas ações.
 
 Na função Start(), o script obtém as referências para o Animator e Rigidbody, essenciais para controlar as animações de movimento e a física do vilão.
 
@@ -1016,7 +1016,7 @@ A função LançarCaixa() é responsável por instanciar a caixa, aplicando uma 
 
 O método AtivarMovimentoEAção() ativa a capacidade do vilão de lançar caixas e inicia a movimentação entre os waypoints, permitindo que o vilão execute essas ações em sequência.
 
-O comportamento global é focado em movimentação entre waypoints de forma aleatória, interação com o jogador ao lançar caixas, e rotação contínua para manter o vilão sempre virado para o jogador.
+O comportamento global é focado em movimentação entre waypoints de forma aleatória, interação com o jogador ao lançar caixas, e rotação contínua para manter a vilã sempre virado para o jogador.
 
 ### CAIXA DANO NO PLAYER
 

@@ -1,6 +1,6 @@
 Scripts gerais que pertence ao jogo todo.
 
-# Diálogo com NPC
+# DIÁLOGO DO NPC
 ```C#
 void Start() { }
 
@@ -98,7 +98,7 @@ Esse script implementa um sistema de diálogo entre o jogador e um NPC, onde o j
 
 A interação é controlada pelos métodos OnTriggerEnter() e OnTriggerExit(), que verificam se o jogador está dentro da área de interação do NPC usando colisores. Quando o jogador entra na área, readyToSpeak é definido como verdadeiro e uma mensagem visual indicando que é possível interagir (txtFParaInteragir) é ativada. Ao sair da área, essas condições são revertidas, impedindo a interação. O diálogo é exibido progressivamente, com cada letra aparecendo uma após a outra, criando um efeito de digitação visual, com controle de velocidade através da variável segundosletras. Se o jogador conclui todas as falas disponíveis, animações de encerramento do painel são ativadas, e o estado inicial do diálogo é restaurado, permitindo futuras interações.
 
-# Pausar e Sensibilidade Câmera
+# PAUSAR E SENSIBILIDADE CÂMERA
 ```C#
 pausar e sens camera
 void Start()
@@ -206,7 +206,7 @@ O método AtualizarSensibilidadeCamera ajusta a sensibilidade do movimento do jo
 
 Esse conjunto de funcionalidades proporciona ao jogador controle sobre a sensibilidade dos controles e a capacidade de pausar o jogo conforme necessário, melhorando a experiência de jogo.
 
-# Verificar Progresso do jogador no jogo
+# VERIFICAR PROGRESSO DO JOGADOR NO JOGO
 ```C#
 verificarprogresso do jogador
 public void VerificarProgresso()
@@ -396,7 +396,7 @@ Por fim, o código também permite que o jogador comece a andar apenas após o t
 
 Em resumo, o código organiza a progressão do jogo, gerenciando quais áreas e interações são desbloqueadas com base no progresso do jogador e controlando a exibição de cutscenes e alterações de estado dos objetos do jogo.
 
-# Passar história em quadrinhos
+# PASSAR HISTÓRIAS EM QUADRINHOS
 ```C#
 passar quadrinhos
 using System.Collections;
